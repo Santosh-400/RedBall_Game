@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Red Ball Adventure</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Game fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Luckiest+Guy&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1 id="gameTitle">Red Ball Adventure</h1>
+
+    <canvas id="gameCanvas" width="800" height="400"></canvas>
+
+    <!-- Settings button (shows level select while playing) -->
+    <button id="settingsBtn" class="glass-btn" style="position:absolute;top:16px;right:26px;z-index:3;">⚙️</button>
+
+    <!-- Main menu overlay -->
+    <div id="startMenu" class="overlay">
+        <h1>Red Ball Adventure</h1>
+        <button id="playBtn" class="glass-btn white-btn">Play</button>
+        <button id="levelSelectBtn" class="glass-btn white-btn">Level Select</button>
+        <button id="quitBtn" class="glass-btn white-btn">Quit</button>
+    </div>
+
+    <!-- Level select overlay -->
+    <div id="levelSelect" class="overlay" style="display:none;">
+        <h2>Select Level</h2>
+        <div id="levelButtons"></div>
+        <button id="backToMenuBtn" class="glass-btn white-btn">Back</button>
+    </div>
+
+    <!-- Game Over overlay (optional, if you use it) -->
+    <div id="gameOverOverlay" class="overlay" style="display:none;">
+        <h2 class="game-over-title">Game Over!</h2>
+        <button id="restartBtn" class="glass-btn">Restart</button>
+    </div>
+    <script src="game.js"></script>
+
+</body>
+</html>

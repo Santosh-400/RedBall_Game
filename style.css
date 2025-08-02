@@ -1,0 +1,160 @@
+body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background: #132850;
+}
+#gameTitle {
+    margin-top: 18px;
+    margin-bottom: 4px;
+    font-family: 'Bangers', 'Luckiest Guy', 'Arial Black', Arial, cursive, sans-serif;
+    font-size: 1.7em;
+    font-weight: 400;
+    letter-spacing: 1.2px;
+    color: #f12b37;
+    text-shadow: 
+        0 2px 9px #fff, 
+        1px 2px 0 #151515, 
+        0 1px 0 #fa9350;
+    text-align: center;
+    text-transform: uppercase;
+    user-select: none;
+    line-height: 1.08;
+    animation: bounceTitle 2.8s infinite cubic-bezier(0.71,0.04,0.41,1.13);
+}
+@keyframes bounceTitle {
+    0%, 100% { transform: scale(1) rotate(-1deg);}
+    30% {transform: scale(1.07,0.93) rotate(2.5deg);}
+    60% {transform: scale(0.98,1.04) rotate(-2deg);}
+}
+/* Glassmorphism button style for ALL game/menu buttons */
+.glass-btn, .overlay button {
+    font-family: 'Luckiest Guy', 'Bangers', Arial, sans-serif;
+    font-size: 1.1em;
+    font-weight: 600;
+    letter-spacing: 1px;
+    padding: 11px 35px;
+    border: none;
+    margin: 7px 7px 7px 7px;
+    border-radius: 15px;
+    color: #ffffff;
+    background: rgba(255,255,255,0.21);
+    box-shadow: 0 1px 12px 0 #eee, 0 1.5px 16px #ff7497cc,inset 0 2px 32px #fff7;
+    backdrop-filter: blur(8px) saturate(1.2);
+    text-shadow: 0 2px 9px #fff7, 0 1px 0 #b24522;
+    transition: 
+        background 0.24s,
+        color 0.2s,
+        box-shadow 0.25s,
+        transform 0.15s cubic-bezier(.25,.7,.6,1.5);
+    outline: none;
+    cursor: pointer;
+    position: relative;
+    z-index: 2;
+    overflow: visible;
+}
+
+/* Animated glow and scale on hover/focus */
+.glass-btn:hover, .glass-btn:focus {
+    background: rgba(255,255,255,0.39);
+    color: #d71e41;
+    box-shadow: 
+        0 4px 32px #ffb9e8,
+        0 0px 10px #ffea95cc,
+        0 0px 0px #fff;
+    transform: scale(1.08) translateY(-2px);
+    border: 1.5px solid #fff6;
+    outline: none;
+}
+
+/* Subtle pulse animation on important buttons (Restart) */
+#restartBtn {
+    animation: pulseBtn 1.3s infinite alternate cubic-bezier(0.34,0.8,0.64,1.02);
+}
+@keyframes pulseBtn {
+    0% { box-shadow: 0 0 0px 0 #ff6f8eee;}
+    100% { box-shadow: 0 0 22px 4px #ffdfeeee;}
+}
+
+/* Menus and overlays style */
+.overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(15,22,33,0.84);
+    z-index: 2;
+    backdrop-filter: blur(6px) brightness(1.06);
+}
+.overlay h1, .overlay h2 {
+    color: #ffe919;
+    margin-bottom: 18px;
+    font-family: 'Luckiest Guy', 'Bangers', Arial Black, Arial, sans-serif;
+    text-shadow: 1px 3px 16px #222;
+}
+#levelButtons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+    justify-content: center;
+}
+
+canvas {
+    border: 2px solid #222;
+    background: #112233;
+    box-shadow: 0 4px 24px 0 #444;
+}
+#controls {
+    margin-top: 14px;
+    text-align: center;
+}
+#controls button {
+    font-size: 2em;
+    width: 60px;
+    height: 60px;
+    margin: 0 10px;
+}
+
+/* Game Over UI style */
+#gameOverOverlay {
+    background: rgba(22,18,40,0.91);
+    backdrop-filter: blur(8px) saturate(1.15);
+}
+.game-over-title {
+    color: #ff3261;
+    font-family: 'Luckiest Guy', 'Bangers', 'Arial Black', cursive, Arial, sans-serif;
+    font-size: 2.0em;
+    letter-spacing: 1.5px;
+    text-align: center;
+    margin-bottom: 19px;
+    text-shadow: 0 5px 20px #f11a48cc, 2px 0 #fff, 0 2px #56061e;
+}
+
+#settingsBtn {
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    font-size: 2em;
+    background: rgba(255,255,255,0.20);
+    border-radius: 50%;
+    box-shadow: 0 2px 11px #fea, 0 1px 24px #7ecffc41;
+    color: #2a4555;
+    border: none;
+    transition: background 0.22s, box-shadow 0.18s, color 0.18s, transform 0.13s cubic-bezier(.54,1.44,.36,1.08);
+    cursor: pointer;
+}
+#settingsBtn:hover, #settingsBtn:focus {
+    background: rgba(255, 255, 255, 0.39);
+    color: #00a7ed;
+    box-shadow: 0 5px 22px #7af0f8a9, 0 0px 6px #fffcc8ee;
+    transform: scale(1.10) rotate(-9deg);
+    outline: none;
+}
+
